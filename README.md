@@ -35,8 +35,20 @@ Install the following before running locally:
 
 - Node.js 20 LTS or newer
 - npm (bundled with Node.js)
-- Pandoc 3.x available on `PATH`
-- Mermaid CLI (`mmdc`) available on `PATH`
+- Git LFS (required to fetch bundled Pandoc binaries)
+- Pandoc 3.x (bundled under `tools/pandoc` for Windows; you can also install system Pandoc and set `MD2DOCX_PANDOC_PATH`)
+- Mermaid CLI (`mmdc`) available via workspace dependencies after `npm install`
+
+### Clone Requirements (Git LFS)
+
+This repository stores `tools/pandoc/**` using Git LFS. After cloning:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+If LFS objects are not pulled, conversions will fail because Pandoc export is strict (no fallback conversion path).
 
 ## Getting Started
 

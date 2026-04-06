@@ -5,9 +5,17 @@ This quickstart reflects the current runnable implementation (backend + browser 
 ## Prerequisites
 
 - Node.js 20 LTS
-- Pandoc 3.x on `PATH` (recommended for high-fidelity DOCX export)
-- Mermaid CLI (`mmdc`) on `PATH` (recommended for diagram rendering)
+- Git LFS (required to fetch bundled binaries from this repo)
+- Pandoc 3.x on `PATH` or bundled under `tools/pandoc` (required for DOCX export)
+- Mermaid CLI (`mmdc`) on `PATH` (or available via local `node_modules/.bin` after install)
 - A desktop browser (Chrome/Edge/Firefox)
+
+Before first run after clone:
+
+```bash
+git lfs install
+git lfs pull
+```
 
 ## 1) Install dependencies
 
