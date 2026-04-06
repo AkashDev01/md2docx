@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "fixture": "us1-core-fidelity.md",
+  "description": "Baseline expectations for US1 structural fidelity (headings, lists, table, mermaid, indentation).",
+  "expect": {
+    "headingLevelsPresent": [1, 2],
+    "containsTable": true,
+    "containsMermaidFence": true,
+    "containsIndentedBlock": true,
+    "containsBoldItalic": true
+  }
+}

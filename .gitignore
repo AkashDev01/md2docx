@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+*.log
+.env*
+!.env.example
+!backend/.env.example
+coverage/
+data/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+tools/pandoc/

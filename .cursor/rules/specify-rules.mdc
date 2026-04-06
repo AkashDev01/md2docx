@@ -1,0 +1,35 @@
+﻿---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+# md2docx Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-04-03
+
+## Active Technologies
+
+- TypeScript 5.x (frontend + backend), Node.js 20 LTS runtime, Pandoc 3.x CLI + `@chenglou/pretext`, `@mermaid-js/mermaid-cli`, Pandoc, unified/remark ecosystem, Playwright/Vitest tooling (001-md-docx-converter)
+
+## Project Structure
+
+```text
+backend/
+frontend/
+tests/
+```
+
+## Commands
+
+npm test; npm run lint
+
+## Code Style
+
+TypeScript 5.x (frontend + backend), Node.js 20 LTS runtime, Pandoc 3.x CLI: Follow standard conventions
+
+## Recent Changes
+
+- 001-md-docx-converter: Added TypeScript 5.x (frontend + backend), Node.js 20 LTS runtime, Pandoc 3.x CLI + `@chenglou/pretext`, `@mermaid-js/mermaid-cli`, Pandoc, unified/remark ecosystem, Playwright/Vitest tooling
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

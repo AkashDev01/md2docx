@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>md2docx</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.45;
+      }
+      body {
+        margin: 0;
+        padding: 1rem;
+      }
+      .md2docx-app {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .md2docx-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .md2docx-toolbar label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+      .md2docx-status,
+      .md2docx-metrics {
+        margin: 0;
+        padding: 0.5rem;
+        background: rgba(127, 127, 127, 0.12);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+      }
+      .md2docx-validation {
+        margin: 0;
+        color: #b45309;
+      }
+      .md2docx-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        min-height: 320px;
+      }
+      @media (max-width: 900px) {
+        .md2docx-split {
+          grid-template-columns: 1fr;
+        }
+      }
+      .preview-pane {
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 8px;
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        min-height: 280px;
+      }
+      .preview-pane-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .preview-pane-header h2 {
+        margin: 0;
+        font-size: 1rem;
+        flex: 1 1 auto;
+      }
+      .preview-meta {
+        font-size: 0.75rem;
+        opacity: 0.8;
+      }
+      .preview-stage {
+        position: relative;
+        flex: 1;
+        min-height: 200px;
+      }
+      .preview-scroll {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        max-height: 420px;
+        overflow: auto;
+        padding: 0.25rem;
+      }
+      .preview-dragon-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .preview-section {
+        margin-bottom: 1rem;
+      }
+      .preview-section-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.6;
+        margin-bottom: 0.25rem;
+      }
+      .preview-line {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .preview-type-heading .preview-line {
+        font-weight: 600;
+      }
+      .preview-type-code .preview-section-body {
+        font-family: ui-monospace, monospace;
+        font-size: 0.85rem;
+      }
+      .fidelity-warnings-panel {
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 8px;
+        padding: 0.5rem;
+        max-height: 480px;
+        overflow: auto;
+      }
+      .fidelity-warnings-panel h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+      }
+      .fw-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .fw-item {
+        border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+        padding: 0.4rem 0;
+      }
+      .fw-loc {
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        margin-bottom: 0.2rem;
+      }
+      .fw-msg {
+        font-size: 0.9rem;
+      }
+      .fw-meta {
+        font-size: 0.75rem;
+        opacity: 0.75;
+        margin-top: 0.2rem;
+      }
+      .fw-sev-high .fw-loc {
+        color: #b91c1c;
+      }
+      .recovery-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .recovery-note {
+        margin: 0;
+        flex: 1 1 100%;
+        font-size: 0.9rem;
+        color: #b45309;
+      }
+      .dragon-pointer-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

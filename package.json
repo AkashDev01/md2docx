@@ -1,0 +1,40 @@
+{
+  "name": "md2docx",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@md2docx/backend\" \"npm run dev --workspace=@md2docx/frontend\"",
+    "dev:backend": "npm run dev --workspace=@md2docx/backend",
+    "dev:frontend": "npm run dev --workspace=@md2docx/frontend",
+    "lint": "eslint . --ext .ts,.tsx,.cjs",
+    "typecheck": "npx tsc -p \"frontend/tsconfig.json\" --noEmit && npx tsc -p \"backend/tsconfig.json\" --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:contract": "vitest run tests/contract",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "vitest run tests/e2e",
+    "test:fidelity": "vitest run tests/fidelity",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.13.4",
+    "@types/supertest": "^6.0.2",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^8.57.1",
+    "express": "^4.21.2",
+    "multer": "^2.0.1",
+    "prettier": "^3.4.2",
+    "supertest": "^7.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
